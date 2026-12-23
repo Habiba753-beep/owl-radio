@@ -71,20 +71,6 @@
       border: 1px solid rgba(242, 198, 217, 0.9);
     }
 
-    /* Editable table cells */
-    td[contenteditable="true"] {
-      transition: background-color 0.15s ease, box-shadow 0.15s ease;
-      cursor: text;
-    }
-    td[contenteditable="true"]:hover {
-      background-color: rgba(249, 206, 224, 0.28);
-    }
-    td[contenteditable="true"]:focus {
-      outline: none;
-      background-color: rgba(249, 206, 224, 0.45);
-      box-shadow: inset 0 0 0 2px #E88FB6;
-    }
-
     /* Smooth touch scrolling for tables & schematics on mobile */
     .overflow-x-auto {
       -webkit-overflow-scrolling: touch;
@@ -173,9 +159,6 @@
             <a href="#system" class="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-6 py-3.5 sm:py-3 rounded-full bg-gradient-to-r from-berry to-pastelDeep text-white font-semibold text-sm shadow-md hover:opacity-95 transition">
               Explore System Diagram →
             </a>
-            <button onclick="resetTables()" class="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-3.5 sm:py-3 rounded-full bg-white/85 border border-blushBorder text-ink font-medium text-sm hover:bg-pastelLight transition">
-              Reset Tables
-            </button>
           </div>
           <!-- Decorative Dot Grid -->
           <div class="hidden sm:grid grid-cols-3 gap-2 absolute bottom-6 right-7 opacity-45">
@@ -460,10 +443,10 @@
               <tbody>
                 <tr class="border-t border-blushBorder/60">
                   <td class="p-3 font-medium">Hand</td>
-                  <td class="p-3" contenteditable="true" data-key="m1_t4_l">292</td>
-                  <td class="p-3" contenteditable="true" data-key="m1_t4_c">129 pF</td>
-                  <td class="p-3" contenteditable="true" data-key="m1_t4_f">557 kHz</td>
-                  <td class="p-3" contenteditable="true" data-key="m1_t4_rc">49.5</td>
+                  <td class="p-3">292</td>
+                  <td class="p-3">129 pF</td>
+                  <td class="p-3">557 kHz</td>
+                  <td class="p-3">49.5</td>
                 </tr>
               </tbody>
             </table>
@@ -483,10 +466,10 @@
               <tbody>
                 <tr class="border-t border-blushBorder/60">
                   <td class="p-3 font-medium">Measured</td>
-                  <td class="p-3" contenteditable="true" data-key="m1_t5_lo">565 kHz</td>
-                  <td class="p-3" contenteditable="true" data-key="m1_t5_hi">1.95 MHz</td>
-                  <td class="p-3" contenteditable="true" data-key="m1_t5_f0">1000</td>
-                  <td class="p-3" contenteditable="true" data-key="m1_t5_q">42</td>
+                  <td class="p-3">565 kHz</td>
+                  <td class="p-3">1.95 MHz</td>
+                  <td class="p-3">1000</td>
+                  <td class="p-3">42</td>
                 </tr>
               </tbody>
             </table>
@@ -582,27 +565,27 @@
             <tbody>
               <tr class="border-t border-blushBorder/60">
                 <td class="p-3 font-medium">Hand</td>
-                <td class="p-3" contenteditable="true" data-key="m2_t4_h_i">2.14</td>
-                <td class="p-3" contenteditable="true" data-key="m2_t4_h_r">3.9</td>
-                <td class="p-3" contenteditable="true" data-key="m2_t4_h_v1">1.76</td>
-                <td class="p-3" contenteditable="true" data-key="m2_t4_h_v2">1.76</td>
-                <td class="p-3" contenteditable="true" data-key="m2_t4_h_t3">1.06</td>
+                <td class="p-3">2.14</td>
+                <td class="p-3">3.9</td>
+                <td class="p-3">1.76</td>
+                <td class="p-3">1.76</td>
+                <td class="p-3">1.06</td>
               </tr>
               <tr class="border-t border-blushBorder/60">
                 <td class="p-3 font-medium">Qucs-S</td>
-                <td class="p-3" contenteditable="true" data-key="m2_t4_q_i">2.27</td>
-                <td class="p-3" contenteditable="true" data-key="m2_t4_q_r">3.85</td>
-                <td class="p-3" contenteditable="true" data-key="m2_t4_q_v1">1.6</td>
-                <td class="p-3" contenteditable="true" data-key="m2_t4_q_v2">1.57</td>
-                <td class="p-3" contenteditable="true" data-key="m2_t4_q_t3">1.03</td>
+                <td class="p-3">2.27</td>
+                <td class="p-3">3.85</td>
+                <td class="p-3">1.6</td>
+                <td class="p-3">1.57</td>
+                <td class="p-3">1.03</td>
               </tr>
               <tr class="border-t border-blushBorder/60 bg-pastelLight/35">
                 <td class="p-3 font-semibold text-berry">Measured</td>
-                <td class="p-3" contenteditable="true" data-key="m2_t4_m_i">2.62</td>
-                <td class="p-3" contenteditable="true" data-key="m2_t4_m_r">3.99</td>
-                <td class="p-3" contenteditable="true" data-key="m2_t4_m_v1">1.29</td>
-                <td class="p-3" contenteditable="true" data-key="m2_t4_m_v2">1.014</td>
-                <td class="p-3" contenteditable="true" data-key="m2_t4_m_t3">0.54</td>
+                <td class="p-3">2.62</td>
+                <td class="p-3">3.99</td>
+                <td class="p-3">1.29</td>
+                <td class="p-3">1.014</td>
+                <td class="p-3">0.54</td>
               </tr>
             </tbody>
           </table>
@@ -623,15 +606,15 @@
               <tbody>
                 <tr class="border-t border-blushBorder/60">
                   <td class="p-3 font-medium">Qucs-S</td>
-                  <td class="p-3" contenteditable="true" data-key="m2_t5_q_531">730</td>
-                  <td class="p-3" contenteditable="true" data-key="m2_t5_q_1m">664</td>
-                  <td class="p-3" contenteditable="true" data-key="m2_t5_q_16m">567</td>
+                  <td class="p-3">730</td>
+                  <td class="p-3">664</td>
+                  <td class="p-3">567</td>
                 </tr>
                 <tr class="border-t border-blushBorder/60 bg-pastelLight/35">
                   <td class="p-3 font-semibold text-berry">Measured</td>
-                  <td class="p-3" contenteditable="true" data-key="m2_t5_m_531">1352.7</td>
-                  <td class="p-3" contenteditable="true" data-key="m2_t5_m_1m">883.9</td>
-                  <td class="p-3" contenteditable="true" data-key="m2_t5_m_16m">656.4</td>
+                  <td class="p-3">1352.7</td>
+                  <td class="p-3">883.9</td>
+                  <td class="p-3">656.4</td>
                 </tr>
               </tbody>
             </table>
@@ -650,9 +633,9 @@
               <tbody>
                 <tr class="border-t border-blushBorder/60 bg-pastelLight/35">
                   <td class="p-3 font-semibold text-berry">Measured</td>
-                  <td class="p-3" contenteditable="true" data-key="m2_t7_f">1000</td>
-                  <td class="p-3" contenteditable="true" data-key="m2_t7_d">7</td>
-                  <td class="p-3" contenteditable="true" data-key="m2_t7_p">1 kΩ</td>
+                  <td class="p-3">1000</td>
+                  <td class="p-3">7</td>
+                  <td class="p-3">1 kΩ</td>
                 </tr>
               </tbody>
             </table>
@@ -671,12 +654,12 @@
               </tr>
             </thead>
             <tbody>
-              <tr class="border-t border-blushBorder/60"><td class="p-3">0.05</td><td class="p-3" contenteditable="true" data-key="m2_t6_005_i">50</td><td class="p-3" contenteditable="true" data-key="m2_t6_005_t2">55.4</td><td class="p-3" contenteditable="true" data-key="m2_t6_005_t3">14</td></tr>
-              <tr class="border-t border-blushBorder/60"><td class="p-3">0.1</td><td class="p-3" contenteditable="true" data-key="m2_t6_01_i">100</td><td class="p-3" contenteditable="true" data-key="m2_t6_01_t2">110.74</td><td class="p-3" contenteditable="true" data-key="m2_t6_01_t3">37</td></tr>
-              <tr class="border-t border-blushBorder/60"><td class="p-3">0.2</td><td class="p-3" contenteditable="true" data-key="m2_t6_02_i">200</td><td class="p-3" contenteditable="true" data-key="m2_t6_02_t2">183.6</td><td class="p-3" contenteditable="true" data-key="m2_t6_02_t3">88</td></tr>
-              <tr class="border-t border-blushBorder/60"><td class="p-3">0.3</td><td class="p-3" contenteditable="true" data-key="m2_t6_03_i">300</td><td class="p-3" contenteditable="true" data-key="m2_t6_03_t2">285.15</td><td class="p-3" contenteditable="true" data-key="m2_t6_03_t3">171</td></tr>
-              <tr class="border-t border-blushBorder/60"><td class="p-3">0.5</td><td class="p-3" contenteditable="true" data-key="m2_t6_05_i">500</td><td class="p-3" contenteditable="true" data-key="m2_t6_05_t2">464.85</td><td class="p-3" contenteditable="true" data-key="m2_t6_05_t3">321</td></tr>
-              <tr class="border-t border-blushBorder/60"><td class="p-3">1.0</td><td class="p-3" contenteditable="true" data-key="m2_t6_1_i">1000</td><td class="p-3" contenteditable="true" data-key="m2_t6_1_t2">791</td><td class="p-3" contenteditable="true" data-key="m2_t6_1_t3">646</td></tr>
+              <tr class="border-t border-blushBorder/60"><td class="p-3">0.05</td><td class="p-3">50</td><td class="p-3">55.4</td><td class="p-3">14</td></tr>
+              <tr class="border-t border-blushBorder/60"><td class="p-3">0.1</td><td class="p-3">100</td><td class="p-3">110.74</td><td class="p-3">37</td></tr>
+              <tr class="border-t border-blushBorder/60"><td class="p-3">0.2</td><td class="p-3">200</td><td class="p-3">183.6</td><td class="p-3">88</td></tr>
+              <tr class="border-t border-blushBorder/60"><td class="p-3">0.3</td><td class="p-3">300</td><td class="p-3">285.15</td><td class="p-3">171</td></tr>
+              <tr class="border-t border-blushBorder/60"><td class="p-3">0.5</td><td class="p-3">500</td><td class="p-3">464.85</td><td class="p-3">321</td></tr>
+              <tr class="border-t border-blushBorder/60"><td class="p-3">1.0</td><td class="p-3">1000</td><td class="p-3">791</td><td class="p-3">646</td></tr>
             </tbody>
           </table>
         </div>
@@ -706,15 +689,15 @@
               <tbody>
                 <tr class="border-t border-blushBorder/60">
                   <td class="p-3 font-medium">Hand</td>
-                  <td class="p-3" contenteditable="true" data-key="m3_h_in">1.0 mV</td>
-                  <td class="p-3" contenteditable="true" data-key="m3_h_sp">0.167 V</td>
-                  <td class="p-3" contenteditable="true" data-key="m3_h_db">44.4 dB</td>
+                  <td class="p-3">1.0 mV</td>
+                  <td class="p-3">0.167 V</td>
+                  <td class="p-3">44.4 dB</td>
                 </tr>
                 <tr class="border-t border-blushBorder/60 bg-pastelLight/35">
                   <td class="p-3 font-semibold text-berry">Measured</td>
-                  <td class="p-3" contenteditable="true" data-key="m3_m_in">1.0 mV</td>
-                  <td class="p-3" contenteditable="true" data-key="m3_m_sp">0.158 V</td>
-                  <td class="p-3" contenteditable="true" data-key="m3_m_db">44.0 dB</td>
+                  <td class="p-3">1.0 mV</td>
+                  <td class="p-3">0.158 V</td>
+                  <td class="p-3">44.0 dB</td>
                 </tr>
               </tbody>
             </table>
@@ -744,17 +727,17 @@
               <tbody>
                 <tr class="border-t border-blushBorder/60">
                   <td class="p-3 font-medium">Hand (mV)</td>
-                  <td class="p-3" contenteditable="true" data-key="m4_h_1">18</td>
-                  <td class="p-3" contenteditable="true" data-key="m4_h_2">52</td>
-                  <td class="p-3" contenteditable="true" data-key="m4_h_3">128</td>
-                  <td class="p-3" contenteditable="true" data-key="m4_h_4">262</td>
+                  <td class="p-3">18</td>
+                  <td class="p-3">52</td>
+                  <td class="p-3">128</td>
+                  <td class="p-3">262</td>
                 </tr>
                 <tr class="border-t border-blushBorder/60 bg-pastelLight/35">
                   <td class="p-3 font-semibold text-berry">Measured (mV)</td>
-                  <td class="p-3" contenteditable="true" data-key="m4_m_1">22</td>
-                  <td class="p-3" contenteditable="true" data-key="m4_m_2">58</td>
-                  <td class="p-3" contenteditable="true" data-key="m4_m_3">135</td>
-                  <td class="p-3" contenteditable="true" data-key="m4_m_4">274</td>
+                  <td class="p-3">22</td>
+                  <td class="p-3">58</td>
+                  <td class="p-3">135</td>
+                  <td class="p-3">274</td>
                 </tr>
               </tbody>
             </table>
@@ -879,27 +862,6 @@
       Owl Radio Guide • SBME Department — ELEG103 Analog &amp; Digital Electronics (Fall 2026)
     </footer>
   </div>
-
-  <!-- Auto-save editable tables to localStorage -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const cells = document.querySelectorAll('td[contenteditable="true"][data-key]');
-      cells.forEach((cell) => {
-        const key = 'owl_radio_' + cell.dataset.key;
-        const saved = localStorage.getItem(key);
-        if (saved !== null) cell.textContent = saved;
-        cell.addEventListener('input', () => {
-          localStorage.setItem(key, cell.textContent.trim());
-        });
-      });
-    });
-
-    function resetTables() {
-      Object.keys(localStorage).forEach((k) => {
-        if (k.startsWith('owl_radio_')) localStorage.removeItem(k);
-      });
-      location.reload();
-    }
-  </script>
 </body>
 </html>
+```[cite: 1]

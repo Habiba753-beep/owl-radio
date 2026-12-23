@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owl Radio Guide — ELEG103 MW Radio (M1–M4)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pastel: '#F9CEE0',
+            pastelLight: '#FDE8F1',
+            pastelDeep: '#E88FB6',
+            berry: '#B84A7A',
+            ink: '#3F2733',
+            mutedInk: '#7A5969',
+            blushBorder: '#F2C6D9',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Soft non-solid gradient background for the whole page */
+    body {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 42%),
+        radial-gradient(circle at 88% 12%, rgba(247, 199, 220, 0.85) 0%, rgba(247, 199, 220, 0) 45%),
+        radial-gradient(circle at 80% 85%, rgba(255, 232, 242, 0.9) 0%, rgba(255, 232, 242, 0) 50%),
+        linear-gradient(135deg, #FCE4EE 0%, #F9CEE0 50%, #F6C1D8 100%);
+      background-attachment: fixed;
+      color: #3F2733;
+      scroll-behavior: smooth;
+    }
+
+    /* Soft frosted glass card container */
+    .glass-shell {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 248, 252, 0.88) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 24px 60px -15px rgba(184, 74, 122, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* Subtle gradient card surface */
+    .soft-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(254, 239, 246, 0.85) 100%);
+      border: 1px solid rgba(242, 198, 217, 0.85);
+      box-shadow: 0 10px 28px -12px rgba(184, 74, 122, 0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .soft-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px -14px rgba(184, 74, 122, 0.22);
+      border-color: #E88FB6;
+    }
+
+    /* Soft gradient hero text box */
+    .hero-panel {
+      background: linear-gradient(135deg, rgba(253, 224, 237, 0.85) 0%, rgba(255, 242, 248, 0.92) 55%, rgba(255, 255, 255, 0.9) 100%);
+      border: 1px solid rgba(242, 198, 217, 0.9);
+    }
+
+    /* Editable table cells */
+    td[contenteditable="true"] {
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: text;
+    }
+    td[contenteditable="true"]:hover {
+      background-color: rgba(249, 206, 224, 0.28);
+    }
+    td[contenteditable="true"]:focus {
+      outline: none;
+      background-color: rgba(249, 206, 224, 0.45);
+      box-shadow: inset 0 0 0 2px #E88FB6;
+    }
+
+    /* Smooth touch scrolling for tables & schematics on mobile */
+    .overflow-x-auto {
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+
+    /* Prevent horizontal overflow on small screens */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Custom pastel scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(253, 232, 241, 0.6);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #F2B5D1, #E082AD);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen m-0 p-0">
+
+  <!-- Main Outer Glass Shell (Full Screen) -->
+  <div class="w-full min-h-screen glass-shell overflow-hidden flex flex-col">
+
+    <!-- Sticky Pill Navbar -->
+    <header class="sticky top-0 z-30 bg-white/75 backdrop-blur-md border-b border-blushBorder/60 px-5 sm:px-10 lg:px-14 py-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <!-- Brand Logo + Mini Owl -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-full bg-gradient-to-br from-pastelLight to-pastel flex items-center justify-center border border-blushBorder shadow-sm group-hover:scale-105 transition">
+            <!-- Mini Kawaii Owl SVG -->
+            <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="32" cy="36" rx="18" ry="19" fill="#FFFFFF" stroke="#B84A7A" stroke-width="2.5"/>
+              <path d="M18 22L22 14L27 20" fill="#F9CEE0" stroke="#B84A7A" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M46 22L42 14L37 20" fill="#F9CEE0" stroke="#B84A7A" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="25" cy="31" r="5" fill="#3F2733"/>
+              <circle cx="39" cy="31" r="5" fill="#3F2733"/>
+              <circle cx="23.5" cy="29.5" r="1.8" fill="#FFFFFF"/>
+              <circle cx="37.5" cy="29.5" r="1.8" fill="#FFFFFF"/>
+              <path d="M32 34L29 38L32 41L35 38Z" fill="#E88FB6" stroke="#B84A7A" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-serif font-bold text-lg tracking-wide text-ink leading-none">OWL RADIO</div>
+            <div class="text-[10px] tracking-[0.22em] text-mutedInk uppercase mt-1">ELEG103 • MW Guide</div>
+          </div>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav class="w-full sm:w-auto flex items-center justify-start sm:justify-end gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium overflow-x-auto pb-1 sm:pb-0">
+          <a href="#system" class="shrink-0 px-3.5 py-2 sm:py-1.5 rounded-full hover:bg-pastelLight text-ink transition">System</a>
+          <a href="#m1" class="shrink-0 px-3.5 py-2 sm:py-1.5 rounded-full hover:bg-pastelLight text-ink transition">M1</a>
+          <a href="#m2" class="shrink-0 px-3.5 py-2 sm:py-1.5 rounded-full hover:bg-pastelLight text-ink transition">M2</a>
+          <a href="#m3" class="shrink-0 px-3.5 py-2 sm:py-1.5 rounded-full hover:bg-pastelLight text-ink transition">M3</a>
+          <a href="#m4" class="shrink-0 px-3.5 py-2 sm:py-1.5 rounded-full hover:bg-pastelLight text-ink transition">M4</a>
+          <a href="#gallery" class="shrink-0 px-3.5 py-2 sm:py-1.5 rounded-full bg-gradient-to-r from-berry to-pastelDeep text-white shadow-sm hover:opacity-95 transition">Gallery</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 w-full px-5 sm:px-10 lg:px-14 py-8 sm:py-12 space-y-14 sm:space-y-16">
+
+      <!-- HERO SECTION -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+        <!-- Left Soft Gradient Text Panel -->
+        <div class="lg:col-span-7 hero-panel rounded-[28px] p-7 sm:p-11 relative overflow-hidden">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/80 border border-blushBorder text-[11px] font-semibold tracking-wider text-berry uppercase mb-5">
+            ✦ SBME Department • Fall 2026
+          </span>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold text-ink leading-[1.08] tracking-tight">
+            Build Your <br />
+            <span class="italic text-berry">Medium-Wave</span> Radio
+          </h1>
+          <p class="mt-4 text-sm sm:text-base text-mutedInk max-w-xl leading-relaxed">
+            A complete DIY engineering guide covering all four milestones—from the resonant LC tank (M1) and dual-stage RF amplifier (M2) to the LM386 speaker stage (M3) and four-LED signal meter (M4).
+          </p>
+          <div class="mt-7 flex flex-col sm:flex-row flex-wrap gap-3">
+            <a href="#system" class="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-6 py-3.5 sm:py-3 rounded-full bg-gradient-to-r from-berry to-pastelDeep text-white font-semibold text-sm shadow-md hover:opacity-95 transition">
+              Explore System Diagram →
+            </a>
+            <button onclick="resetTables()" class="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-3.5 sm:py-3 rounded-full bg-white/85 border border-blushBorder text-ink font-medium text-sm hover:bg-pastelLight transition">
+              Reset Tables
+            </button>
+          </div>
+          <!-- Decorative Dot Grid -->
+          <div class="hidden sm:grid grid-cols-3 gap-2 absolute bottom-6 right-7 opacity-45">
+            <span class="w-1.5 h-1.5 rounded-full bg-berry"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-pastelDeep"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-berry"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-pastelDeep"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-berry"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-pastelDeep"></span>
+          </div>
+        </div>
+
+        <!-- Right Kawaii Pastel Pink & White Owl (NO Background) -->
+        <div class="lg:col-span-5 p-4 flex flex-col items-center justify-center relative">
+          <svg viewBox="0 0 280 280" class="w-56 sm:w-64 lg:w-72 h-auto drop-shadow-[0_14px_24px_rgba(184,74,122,0.16)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Small tail -->
+            <path d="M182 206 C206 208 214 226 196 232 C188 235 178 228 175 218 Z" fill="#F4BDD5" stroke="#8C4A68" stroke-width="4" stroke-linejoin="round"/>
+            <!-- Feet -->
+            <g stroke="#8C4A68" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="#F5B8D2">
+              <path d="M112 226 C104 236 112 246 122 238 C126 246 138 242 132 228 Z"/>
+              <path d="M148 226 C142 240 154 246 160 238 C168 244 176 234 168 224 Z"/>
+            </g>
+            <!-- Chubby round body merged smoothly with head (no visible neck) -->
+            <ellipse cx="140" cy="148" rx="68" ry="82" fill="#F9CEE0" stroke="#8C4A68" stroke-width="4.5"/>
+            <!-- Left Wing -->
+            <path d="M74 142 C60 164 62 198 84 206 C92 188 90 162 84 144 Z" fill="#F2B3CE" stroke="#8C4A68" stroke-width="4" stroke-linejoin="round"/>
+            <!-- Soft white belly patch -->
+            <ellipse cx="136" cy="176" rx="44" ry="48" fill="#FFF7FB"/>
+            <!-- Cute U-shaped belly feathers -->
+            <g stroke="#E3A4C1" stroke-width="3" stroke-linecap="round" fill="none">
+              <path d="M116 158 Q121 165 126 158"/>
+              <path d="M134 156 Q139 163 144 156"/>
+              <path d="M150 162 Q155 169 160 162"/>
+              <path d="M112 178 Q117 185 122 178"/>
+              <path d="M132 176 Q137 183 142 176"/>
+              <path d="M150 180 Q155 187 160 180"/>
+              <path d="M122 196 Q127 203 132 196"/>
+              <path d="M142 196 Q147 203 152 196"/>
+            </g>
+            <!-- Right Wing with soft feather scallops -->
+            <path d="M188 134 C214 148 220 192 196 210 C176 206 168 182 172 154 Z" fill="#F2B3CE" stroke="#8C4A68" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M182 162 C184 170 192 172 196 166" stroke="#8C4A68" stroke-width="3" stroke-linecap="round"/>
+            <path d="M180 178 C184 186 194 188 198 180" stroke="#8C4A68" stroke-width="3" stroke-linecap="round"/>
+            <!-- Small Cute Ears -->
+            <path d="M90 92 C82 76 86 68 100 76 L112 82 Z" fill="#F4BDD5" stroke="#8C4A68" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M190 92 C198 76 194 68 180 76 L168 82 Z" fill="#F4BDD5" stroke="#8C4A68" stroke-width="4" stroke-linejoin="round"/>
+            <!-- Face disc (white heart-ish mask) -->
+            <path d="M140 94 C116 78 88 94 90 118 C92 142 118 152 140 144 C162 152 188 142 190 118 C192 94 164 78 140 94 Z" fill="#FFFFFF" stroke="#E8B6CC" stroke-width="2.5"/>
+            <!-- Forehead cute speckles -->
+            <g fill="#D888AC">
+              <circle cx="132" cy="82" r="2.2"/>
+              <circle cx="140" cy="78" r="2.6"/>
+              <circle cx="148" cy="82" r="2.2"/>
+            </g>
+            <!-- Big Round Kawaii Eyes -->
+            <circle cx="116" cy="116" r="14.5" fill="#4A2A39"/>
+            <circle cx="111" cy="111" r="5" fill="#FFFFFF"/>
+            <circle cx="121" cy="121" r="2.2" fill="#FFFFFF" opacity="0.85"/>
+            <circle cx="164" cy="116" r="14.5" fill="#4A2A39"/>
+            <circle cx="159" cy="111" r="5" fill="#FFFFFF"/>
+            <circle cx="169" cy="121" r="2.2" fill="#FFFFFF" opacity="0.85"/>
+            <!-- Blush Cheeks -->
+            <ellipse cx="99" cy="129" rx="7" ry="4" fill="#F7B3CF" opacity="0.85"/>
+            <ellipse cx="181" cy="129" rx="7" ry="4" fill="#F7B3CF" opacity="0.85"/>
+            <!-- Cute Beak -->
+            <path d="M140 119 C134 123 133 132 140 138 C147 132 146 123 140 119 Z" fill="#F6A6C5" stroke="#8C4A68" stroke-width="3.2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- MILESTONE QUICK CARDS -->
+      <section class="space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">
+            <span class="text-berry">✦</span> Project Milestones
+          </h2>
+          <span class="text-xs font-medium text-mutedInk">M1 → M4</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <a href="#m1" class="soft-card rounded-3xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-pastelLight to-pastel flex items-center justify-center text-berry font-bold text-sm mb-4">M1</div>
+              <h3 class="font-serif font-bold text-lg text-ink">LC Tuner &amp; Detector</h3>
+              <p class="text-xs text-mutedInk mt-1.5 leading-relaxed">75-turn coil, 20–280 pF capacitor, and 1N60P envelope detector.</p>
+            </div>
+            <div class="mt-4 text-xs font-semibold text-berry">View Schematic →</div>
+          </a>
+
+          <a href="#m2" class="soft-card rounded-3xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-pastelLight to-pastel flex items-center justify-center text-berry font-bold text-sm mb-4">M2</div>
+              <h3 class="font-serif font-bold text-lg text-ink">RF Amplifier (Board 1′)</h3>
+              <p class="text-xs text-mutedInk mt-1.5 leading-relaxed">Two 2N3904 CE stages with 100 kΩ feedback and 1N4148 detector.</p>
+            </div>
+            <div class="mt-4 text-xs font-semibold text-berry">Measured Data →</div>
+          </a>
+
+          <a href="#m3" class="soft-card rounded-3xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-pastelLight to-pastel flex items-center justify-center text-berry font-bold text-sm mb-4">M3</div>
+              <h3 class="font-serif font-bold text-lg text-ink">Audio Stage (LM386)</h3>
+              <p class="text-xs text-mutedInk mt-1.5 leading-relaxed">Gain-200 speaker amplifier powered by 4 AA cells (6 V).</p>
+            </div>
+            <div class="mt-4 text-xs font-semibold text-berry">View Schematic →</div>
+          </a>
+
+          <a href="#m4" class="soft-card rounded-3xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-pastelLight to-pastel flex items-center justify-center text-berry font-bold text-sm mb-4">M4</div>
+              <h3 class="font-serif font-bold text-lg text-ink">LED Signal Meter</h3>
+              <p class="text-xs text-mutedInk mt-1.5 leading-relaxed">LM358 gain-11 driver and LM339 quad comparator ladder.</p>
+            </div>
+            <div class="mt-4 text-xs font-semibold text-berry">View Schematic →</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- FULL SYSTEM BLOCK DIAGRAM -->
+      <section id="system" class="soft-card rounded-[28px] p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-berry">Overview</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">Full Medium-Wave Radio System (M1–M4)</h2>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-pastelLight text-berry font-medium border border-blushBorder">5-Pin Header Bus</span>
+        </div>
+
+        <div class="overflow-x-auto pb-2">
+          <svg viewBox="0 0 920 230" class="w-full min-w-[680px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="boxGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#FDE8F1"/>
+              </linearGradient>
+              <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                <path d="M0 0 L8 4 L0 8 Z" fill="#B84A7A"/>
+              </marker>
+            </defs>
+            <!-- Waves -->
+            <path d="M16 96 Q24 76 32 96 T48 96 T64 96" stroke="#E88FB6" stroke-width="3" fill="none"/>
+            <text x="16" y="124" font-family="Inter, sans-serif" font-size="11" fill="#7A5969" font-weight="600">AM Waves</text>
+            <line x1="68" y1="96" x2="96" y2="96" stroke="#B84A7A" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+            <!-- M1 -->
+            <rect x="102" y="46" width="160" height="100" rx="18" fill="url(#boxGrad)" stroke="#E88FB6" stroke-width="2.2"/>
+            <text x="182" y="74" text-anchor="middle" font-family="Playfair Display, serif" font-size="15" font-weight="700" fill="#B84A7A">M1 • Tank</text>
+            <text x="182" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#3F2733">75-turn Coil</text>
+            <text x="182" y="114" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#3F2733">20–280 pF Cap</text>
+            <text x="182" y="132" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#7A5969">6-turn Link Out</text>
+
+            <line x1="262" y1="96" x2="298" y2="96" stroke="#B84A7A" stroke-width="2.5" marker-end="url(#arrow)"/>
+            <text x="280" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#B84A7A" font-weight="700">IN</text>
+
+            <!-- M2 -->
+            <rect x="304" y="46" width="190" height="100" rx="18" fill="url(#boxGrad)" stroke="#E88FB6" stroke-width="2.2"/>
+            <text x="399" y="74" text-anchor="middle" font-family="Playfair Display, serif" font-size="15" font-weight="700" fill="#B84A7A">M2 • Board 1′</text>
+            <text x="399" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#3F2733">Q1 + Q2 (2N3904)</text>
+            <text x="399" y="114" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#3F2733">1N4148 Detector</text>
+            <text x="399" y="132" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#7A5969">3 AA Cells (4.5 V)</text>
+
+            <!-- OUT line to M3 -->
+            <line x1="494" y1="80" x2="546" y2="80" stroke="#B84A7A" stroke-width="2.5" marker-end="url(#arrow)"/>
+            <text x="520" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#B84A7A" font-weight="700">OUT</text>
+
+            <!-- M3 -->
+            <rect x="552" y="30" width="176" height="90" rx="18" fill="url(#boxGrad)" stroke="#E88FB6" stroke-width="2.2"/>
+            <text x="640" y="56" text-anchor="middle" font-family="Playfair Display, serif" font-size="15" font-weight="700" fill="#B84A7A">M3 • Audio</text>
+            <text x="640" y="78" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#3F2733">LM386 (Gain = 200)</text>
+            <text x="640" y="98" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#7A5969">4 AA Cells (6 V)</text>
+
+            <line x1="728" y1="75" x2="770" y2="75" stroke="#B84A7A" stroke-width="2.5" marker-end="url(#arrow)"/>
+            <rect x="776" y="42" width="124" height="66" rx="16" fill="#FFFFFF" stroke="#B84A7A" stroke-width="2"/>
+            <text x="838" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#3F2733">🔊 Speaker</text>
+            <text x="838" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#7A5969">8 Ω, 0.5 W</text>
+
+            <!-- LEVEL line to M4 -->
+            <path d="M494 122 L522 122 L522 178 L546 178" stroke="#E88FB6" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+            <text x="515" y="196" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#B84A7A" font-weight="700">LEVEL</text>
+
+            <!-- M4 -->
+            <rect x="552" y="138" width="176" height="80" rx="18" fill="url(#boxGrad)" stroke="#E88FB6" stroke-width="2.2"/>
+            <text x="640" y="164" text-anchor="middle" font-family="Playfair Display, serif" font-size="15" font-weight="700" fill="#B84A7A">M4 • Meter</text>
+            <text x="640" y="185" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#3F2733">LM358 + LM339</text>
+            <text x="640" y="203" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#7A5969">6 V from Audio Board</text>
+
+            <line x1="728" y1="178" x2="770" y2="178" stroke="#B84A7A" stroke-width="2.5" marker-end="url(#arrow)"/>
+            <g transform="translate(784, 162)">
+              <circle cx="14" cy="16" r="10" fill="#FDE8F1" stroke="#B84A7A" stroke-width="2"/>
+              <circle cx="42" cy="16" r="10" fill="#F9CEE0" stroke="#B84A7A" stroke-width="2"/>
+              <circle cx="70" cy="16" r="10" fill="#E88FB6" stroke="#B84A7A" stroke-width="2"/>
+              <circle cx="98" cy="16" r="10" fill="#B84A7A" stroke="#8C4A68" stroke-width="2"/>
+            </g>
+            <text x="838" y="205" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#7A5969">4-LED Bar</text>
+
+            <!-- Common GND note -->
+            <line x1="182" y1="146" x2="182" y2="195" stroke="#D5A6BB" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <line x1="182" y1="195" x2="400" y2="195" stroke="#D5A6BB" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <line x1="399" y1="146" x2="399" y2="195" stroke="#D5A6BB" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <text x="290" y="212" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#7A5969">Common GND across all boards • Never tie Board 1′ V+ to Audio V+</text>
+          </svg>
+        </div>
+
+        <p class="text-sm text-mutedInk bg-white/70 rounded-2xl p-4 border border-blushBorder/60 leading-relaxed">
+          <strong class="text-ink">How the full radio connects:</strong> M1 selects a single medium-wave station and passes it through a 6-turn link coil to Board 1′ (M2). After two stages of RF amplification and envelope detection, M2 splits its output into <strong>OUT</strong> (audio signal) for the LM386 speaker board (M3) and <strong>LEVEL</strong> (DC carrier strength) for the 4-LED signal meter (M4). All boards share a common GND, while Board 1′ uses its own 4.5 V supply and M3/M4 share the 6 V pack.
+        </p>
+      </section>
+
+      <!-- MILESTONE 1 -->
+      <section id="m1" class="soft-card rounded-[28px] p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-berry">Milestone 1 • LAB2</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">Tuned Circuit &amp; Envelope Detector</h2>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-white/80 text-ink font-medium border border-blushBorder">560 kHz – 2.1 MHz</span>
+        </div>
+
+        <!-- M1 Schematic -->
+        <div class="bg-white/75 rounded-2xl border border-blushBorder/70 p-4 overflow-x-auto">
+          <svg viewBox="0 0 640 165" class="w-full min-w-[520px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="20" y="24" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#B84A7A">M1 Schematic — LC Tank &amp; Peak Rectifier</text>
+            <!-- Coil -->
+            <path d="M120 48 C134 48 134 62 120 62 C134 62 134 76 120 76 C134 76 134 90 120 90 C134 90 134 104 120 104 C134 104 134 118 120 118" stroke="#8C4A68" stroke-width="2.5" fill="none"/>
+            <text x="64" y="88" font-family="Inter, sans-serif" font-size="11" fill="#3F2733">75 turns</text>
+            <line x1="120" y1="48" x2="290" y2="48" stroke="#3F2733" stroke-width="2"/>
+            <line x1="120" y1="118" x2="540" y2="118" stroke="#3F2733" stroke-width="2"/>
+            <!-- Tuning Cap -->
+            <line x1="210" y1="48" x2="210" y2="76" stroke="#3F2733" stroke-width="2"/>
+            <line x1="194" y1="76" x2="226" y2="76" stroke="#B84A7A" stroke-width="3"/>
+            <line x1="194" y1="88" x2="226" y2="88" stroke="#B84A7A" stroke-width="3"/>
+            <line x1="196" y1="98" x2="224" y2="66" stroke="#E88FB6" stroke-width="2"/>
+            <line x1="210" y1="88" x2="210" y2="118" stroke="#3F2733" stroke-width="2"/>
+            <text x="234" y="86" font-family="Inter, sans-serif" font-size="11" fill="#3F2733">20–280 pF</text>
+            <!-- TP1 -->
+            <circle cx="290" cy="48" r="4" fill="#B84A7A"/>
+            <text x="280" y="38" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#B84A7A">TP1</text>
+            <!-- Diode 1N60P -->
+            <line x1="290" y1="48" x2="328" y2="48" stroke="#3F2733" stroke-width="2"/>
+            <polygon points="328,38 352,48 328,58" fill="#F9CEE0" stroke="#B84A7A" stroke-width="2"/>
+            <line x1="352" y1="36" x2="352" y2="60" stroke="#B84A7A" stroke-width="2.5"/>
+            <text x="322" y="30" font-family="Inter, sans-serif" font-size="10.5" fill="#3F2733">1N60P</text>
+            <line x1="352" y1="48" x2="540" y2="48" stroke="#3F2733" stroke-width="2"/>
+            <!-- 15k Resistor -->
+            <line x1="420" y1="48" x2="420" y2="66" stroke="#3F2733" stroke-width="2"/>
+            <rect x="412" y="66" width="16" height="34" rx="4" fill="#FDE8F1" stroke="#8C4A68" stroke-width="2"/>
+            <line x1="420" y1="100" x2="420" y2="118" stroke="#3F2733" stroke-width="2"/>
+            <text x="434" y="88" font-family="Inter, sans-serif" font-size="11" fill="#3F2733">15 kΩ</text>
+            <!-- 3.3 nF Cap -->
+            <line x1="490" y1="48" x2="490" y2="76" stroke="#3F2733" stroke-width="2"/>
+            <line x1="476" y1="76" x2="504" y2="76" stroke="#B84A7A" stroke-width="2.5"/>
+            <line x1="476" y1="88" x2="504" y2="88" stroke="#B84A7A" stroke-width="2.5"/>
+            <line x1="490" y1="88" x2="490" y2="118" stroke="#3F2733" stroke-width="2"/>
+            <text x="508" y="88" font-family="Inter, sans-serif" font-size="11" fill="#3F2733">3.3 nF</text>
+            <!-- TP3 -->
+            <circle cx="540" cy="48" r="4" fill="#B84A7A"/>
+            <text x="550" y="52" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#B84A7A">TP3</text>
+            <!-- Ground -->
+            <line x1="330" y1="118" x2="330" y2="134" stroke="#3F2733" stroke-width="2"/>
+            <line x1="316" y1="134" x2="344" y2="134" stroke="#3F2733" stroke-width="2"/>
+            <line x1="322" y1="140" x2="338" y2="140" stroke="#3F2733" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <p class="text-sm text-mutedInk leading-relaxed">
+          The 75-turn coil wound on a 50 mm PVC pipe forms a parallel LC tank with the 20–280 pF variable capacitor, resonating across the AM medium-wave band. The 1N60P germanium diode with 15 kΩ and 3.3 nF acts as a peak rectifier (RC ≈ 50 µs) that extracts the audio envelope.
+        </p>
+
+        <!-- M1 Tables -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="overflow-x-auto rounded-2xl border border-blushBorder bg-white/80">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-pastelLight/80 text-ink font-semibold">
+                <tr>
+                  <th class="p-3">Table 4: Prediction</th>
+                  <th class="p-3">L (µH)</th>
+                  <th class="p-3">C @ 819 kHz</th>
+                  <th class="p-3">f @ 280 pF</th>
+                  <th class="p-3">RC (µs)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-t border-blushBorder/60">
+                  <td class="p-3 font-medium">Hand</td>
+                  <td class="p-3" contenteditable="true" data-key="m1_t4_l">292</td>
+                  <td class="p-3" contenteditable="true" data-key="m1_t4_c">129 pF</td>
+                  <td class="p-3" contenteditable="true" data-key="m1_t4_f">557 kHz</td>
+                  <td class="p-3" contenteditable="true" data-key="m1_t4_rc">49.5</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-blushBorder bg-white/80">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-pastelLight/80 text-ink font-semibold">
+                <tr>
+                  <th class="p-3">Table 5: Tank TP1</th>
+                  <th class="p-3">Low End</th>
+                  <th class="p-3">High End</th>
+                  <th class="p-3">f₀ (kHz)</th>
+                  <th class="p-3">Q Factor</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-t border-blushBorder/60">
+                  <td class="p-3 font-medium">Measured</td>
+                  <td class="p-3" contenteditable="true" data-key="m1_t5_lo">565 kHz</td>
+                  <td class="p-3" contenteditable="true" data-key="m1_t5_hi">1.95 MHz</td>
+                  <td class="p-3" contenteditable="true" data-key="m1_t5_f0">1000</td>
+                  <td class="p-3" contenteditable="true" data-key="m1_t5_q">42</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- MILESTONE 2 -->
+      <section id="m2" class="soft-card rounded-[28px] p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-berry">Milestone 2 • LAB3</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">RF Amplifier &amp; Detector (Board 1′)</h2>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-pastelLight text-berry font-semibold border border-blushBorder">Actual Lab Data Filled ✓</span>
+        </div>
+
+        <!-- M2 Schematic -->
+        <div class="bg-white/75 rounded-2xl border border-blushBorder/70 p-4 overflow-x-auto">
+          <svg viewBox="0 0 700 180" class="w-full min-w-[560px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="18" y="22" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#B84A7A">M2 Schematic — Dual 2N3904 CE Amplifier (Board 1′)</text>
+            <!-- Rail -->
+            <line x1="70" y1="42" x2="540" y2="42" stroke="#B84A7A" stroke-width="2.5"/>
+            <text x="18" y="46" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#B84A7A">V+ 3.9V</text>
+            <!-- GND -->
+            <line x1="70" y1="150" x2="640" y2="150" stroke="#3F2733" stroke-width="2"/>
+            <!-- IN + 1k pot -->
+            <text x="20" y="114" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#B84A7A">IN</text>
+            <line x1="42" y1="110" x2="110" y2="110" stroke="#3F2733" stroke-width="2"/>
+            <rect x="110" y="102" width="16" height="16" rx="3" fill="#FDE8F1" stroke="#8C4A68" stroke-width="2"/>
+            <text x="96" y="96" font-family="Inter, sans-serif" font-size="9.5" fill="#3F2733">10 nF</text>
+            <!-- Q1 -->
+            <line x1="126" y1="110" x2="195" y2="110" stroke="#3F2733" stroke-width="2"/>
+            <circle cx="215" cy="110" r="18" fill="#FDE8F1" stroke="#B84A7A" stroke-width="2"/>
+            <text x="208" y="114" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#3F2733">Q1</text>
+            <line x1="215" y1="128" x2="215" y2="150" stroke="#3F2733" stroke-width="2"/>
+            <line x1="215" y1="92" x2="215" y2="42" stroke="#3F2733" stroke-width="2"/>
+            <rect x="208" y="54" width="14" height="24" rx="3" fill="#FFFFFF" stroke="#8C4A68" stroke-width="1.8"/>
+            <text x="228" y="70" font-family="Inter, sans-serif" font-size="9.5" fill="#3F2733">2 kΩ</text>
+            <!-- RF1 100k -->
+            <path d="M215 86 L160 86 L160 110" stroke="#E88FB6" stroke-width="1.8" fill="none"/>
+            <text x="150" y="80" font-family="Inter, sans-serif" font-size="9" fill="#B84A7A">100 kΩ</text>
+            <!-- Coupling cap -->
+            <line x1="215" y1="100" x2="355" y2="100" stroke="#3F2733" stroke-width="2"/>
+            <rect x="280" y="92" width="14" height="16" rx="3" fill="#FDE8F1" stroke="#8C4A68" stroke-width="2"/>
+            <text x="273" y="86" font-family="Inter, sans-serif" font-size="9.5" fill="#3F2733">10 nF</text>
+            <!-- Q2 -->
+            <circle cx="375" cy="110" r="18" fill="#FDE8F1" stroke="#B84A7A" stroke-width="2"/>
+            <text x="368" y="114" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#3F2733">Q2</text>
+            <line x1="375" y1="128" x2="375" y2="150" stroke="#3F2733" stroke-width="2"/>
+            <line x1="375" y1="92" x2="375" y2="42" stroke="#3F2733" stroke-width="2"/>
+            <rect x="368" y="54" width="14" height="24" rx="3" fill="#FFFFFF" stroke="#8C4A68" stroke-width="1.8"/>
+            <text x="388" y="70" font-family="Inter, sans-serif" font-size="9.5" fill="#3F2733">2 kΩ</text>
+            <!-- TP2 -->
+            <circle cx="420" cy="86" r="4" fill="#B84A7A"/>
+            <text x="410" y="77" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#B84A7A">TP2</text>
+            <line x1="375" y1="86" x2="465" y2="86" stroke="#3F2733" stroke-width="2"/>
+            <!-- 1N4148 Detector -->
+            <polygon points="465,77 485,86 465,95" fill="#F9CEE0" stroke="#B84A7A" stroke-width="2"/>
+            <line x1="485" y1="76" x2="485" y2="96" stroke="#B84A7A" stroke-width="2.5"/>
+            <text x="456" y="70" font-family="Inter, sans-serif" font-size="9.5" fill="#3F2733">1N4148</text>
+            <line x1="485" y1="86" x2="625" y2="86" stroke="#3F2733" stroke-width="2"/>
+            <!-- 3.3 nF & 15k -->
+            <line x1="525" y1="86" x2="525" y2="150" stroke="#3F2733" stroke-width="2"/>
+            <line x1="565" y1="86" x2="565" y2="150" stroke="#3F2733" stroke-width="2"/>
+            <rect x="558" y="104" width="14" height="28" rx="3" fill="#FDE8F1" stroke="#8C4A68" stroke-width="1.8"/>
+            <text x="512" y="168" font-family="Inter, sans-serif" font-size="9" fill="#3F2733">3.3nF</text>
+            <text x="554" y="168" font-family="Inter, sans-serif" font-size="9" fill="#3F2733">15kΩ</text>
+            <!-- OUT & LEVEL -->
+            <text x="632" y="90" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#B84A7A">OUT</text>
+            <line x1="595" y1="86" x2="595" y2="120" stroke="#E88FB6" stroke-width="2"/>
+            <text x="602" y="124" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#B84A7A">LEVEL (TP3)</text>
+          </svg>
+        </div>
+
+        <p class="text-sm text-mutedInk leading-relaxed">
+          Board 1′ boosts weak microvolt-level signals from the tank before detection using two identical 2N3904 common-emitter stages biased by 100 kΩ collector-to-base feedback. The 1N4148 detector sits slightly forward-biased at Q2's collector to improve sensitivity.
+        </p>
+
+        <!-- M2 Table 4 (Real data from image_9637e5.jpg) -->
+        <div class="overflow-x-auto rounded-2xl border border-blushBorder bg-white/80">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-pastelLight/80 text-ink font-semibold">
+              <tr>
+                <th class="p-3">Table 4: Operating Point</th>
+                <th class="p-3">Supply Current (mA)</th>
+                <th class="p-3">Rail (V)</th>
+                <th class="p-3">V<sub>C1</sub> (V)</th>
+                <th class="p-3">V<sub>C2</sub>, TP2 (V)</th>
+                <th class="p-3">TP3 at rest (V)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-t border-blushBorder/60">
+                <td class="p-3 font-medium">Hand</td>
+                <td class="p-3" contenteditable="true" data-key="m2_t4_h_i">2.14</td>
+                <td class="p-3" contenteditable="true" data-key="m2_t4_h_r">3.9</td>
+                <td class="p-3" contenteditable="true" data-key="m2_t4_h_v1">1.76</td>
+                <td class="p-3" contenteditable="true" data-key="m2_t4_h_v2">1.76</td>
+                <td class="p-3" contenteditable="true" data-key="m2_t4_h_t3">1.06</td>
+              </tr>
+              <tr class="border-t border-blushBorder/60">
+                <td class="p-3 font-medium">Qucs-S</td>
+                <td class="p-3" contenteditable="true" data-key="m2_t4_q_i">2.27</td>
+                <td class="p-3" contenteditable="true" data-key="m2_t4_q_r">3.85</td>
+                <td class="p-3" contenteditable="true" data-key="m2_t4_q_v1">1.6</td>
+                <td class="p-3" contenteditable="true" data-key="m2_t4_q_v2">1.57</td>
+                <td class="p-3" contenteditable="true" data-key="m2_t4_q_t3">1.03</td>
+              </tr>
+              <tr class="border-t border-blushBorder/60 bg-pastelLight/35">
+                <td class="p-3 font-semibold text-berry">Measured</td>
+                <td class="p-3" contenteditable="true" data-key="m2_t4_m_i">2.62</td>
+                <td class="p-3" contenteditable="true" data-key="m2_t4_m_r">3.99</td>
+                <td class="p-3" contenteditable="true" data-key="m2_t4_m_v1">1.29</td>
+                <td class="p-3" contenteditable="true" data-key="m2_t4_m_v2">1.014</td>
+                <td class="p-3" contenteditable="true" data-key="m2_t4_m_t3">0.54</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- M2 Table 5 & Table 7 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="overflow-x-auto rounded-2xl border border-blushBorder bg-white/80">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-pastelLight/80 text-ink font-semibold">
+                <tr>
+                  <th class="p-3">Table 5: Gain (IN → TP2)</th>
+                  <th class="p-3">531 kHz</th>
+                  <th class="p-3">1 MHz</th>
+                  <th class="p-3">1.6 MHz</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-t border-blushBorder/60">
+                  <td class="p-3 font-medium">Qucs-S</td>
+                  <td class="p-3" contenteditable="true" data-key="m2_t5_q_531">730</td>
+                  <td class="p-3" contenteditable="true" data-key="m2_t5_q_1m">664</td>
+                  <td class="p-3" contenteditable="true" data-key="m2_t5_q_16m">567</td>
+                </tr>
+                <tr class="border-t border-blushBorder/60 bg-pastelLight/35">
+                  <td class="p-3 font-semibold text-berry">Measured</td>
+                  <td class="p-3" contenteditable="true" data-key="m2_t5_m_531">1352.7</td>
+                  <td class="p-3" contenteditable="true" data-key="m2_t5_m_1m">883.9</td>
+                  <td class="p-3" contenteditable="true" data-key="m2_t5_m_16m">656.4</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-blushBorder bg-white/80">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-pastelLight/80 text-ink font-semibold">
+                <tr>
+                  <th class="p-3">Table 7: Test Loop</th>
+                  <th class="p-3">Tuned to (kHz)</th>
+                  <th class="p-3">Distance (cm)</th>
+                  <th class="p-3">Pot Setting</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-t border-blushBorder/60 bg-pastelLight/35">
+                  <td class="p-3 font-semibold text-berry">Measured</td>
+                  <td class="p-3" contenteditable="true" data-key="m2_t7_f">1000</td>
+                  <td class="p-3" contenteditable="true" data-key="m2_t7_d">7</td>
+                  <td class="p-3" contenteditable="true" data-key="m2_t7_p">1 kΩ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- M2 Table 6 (Detector at 1 MHz) -->
+        <div class="overflow-x-auto rounded-2xl border border-blushBorder bg-white/80">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-pastelLight/80 text-ink font-semibold">
+              <tr>
+                <th class="p-3">Table 6: Generator (V)</th>
+                <th class="p-3">IN (µV)</th>
+                <th class="p-3">TP2 Amplitude (mV)</th>
+                <th class="p-3">TP3 Rise (mV)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-t border-blushBorder/60"><td class="p-3">0.05</td><td class="p-3" contenteditable="true" data-key="m2_t6_005_i">50</td><td class="p-3" contenteditable="true" data-key="m2_t6_005_t2">55.4</td><td class="p-3" contenteditable="true" data-key="m2_t6_005_t3">14</td></tr>
+              <tr class="border-t border-blushBorder/60"><td class="p-3">0.1</td><td class="p-3" contenteditable="true" data-key="m2_t6_01_i">100</td><td class="p-3" contenteditable="true" data-key="m2_t6_01_t2">110.74</td><td class="p-3" contenteditable="true" data-key="m2_t6_01_t3">37</td></tr>
+              <tr class="border-t border-blushBorder/60"><td class="p-3">0.2</td><td class="p-3" contenteditable="true" data-key="m2_t6_02_i">200</td><td class="p-3" contenteditable="true" data-key="m2_t6_02_t2">183.6</td><td class="p-3" contenteditable="true" data-key="m2_t6_02_t3">88</td></tr>
+              <tr class="border-t border-blushBorder/60"><td class="p-3">0.3</td><td class="p-3" contenteditable="true" data-key="m2_t6_03_i">300</td><td class="p-3" contenteditable="true" data-key="m2_t6_03_t2">285.15</td><td class="p-3" contenteditable="true" data-key="m2_t6_03_t3">171</td></tr>
+              <tr class="border-t border-blushBorder/60"><td class="p-3">0.5</td><td class="p-3" contenteditable="true" data-key="m2_t6_05_i">500</td><td class="p-3" contenteditable="true" data-key="m2_t6_05_t2">464.85</td><td class="p-3" contenteditable="true" data-key="m2_t6_05_t3">321</td></tr>
+              <tr class="border-t border-blushBorder/60"><td class="p-3">1.0</td><td class="p-3" contenteditable="true" data-key="m2_t6_1_i">1000</td><td class="p-3" contenteditable="true" data-key="m2_t6_1_t2">791</td><td class="p-3" contenteditable="true" data-key="m2_t6_1_t3">646</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MILESTONE 3 & MILESTONE 4 GRID -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- M3 -->
+        <section id="m3" class="soft-card rounded-[28px] p-6 sm:p-8 space-y-5">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-berry">Milestone 3 • LAB4</span>
+            <h2 class="font-serif text-2xl font-bold text-ink mt-1">LM386 Audio Board</h2>
+          </div>
+          <p class="text-sm text-mutedInk leading-relaxed">
+            The LM386 amplifier boosts the weak audio from OUT to drive an 8 Ω speaker with a gain of 200 (10 µF across pins 1 and 8), powered by four AA cells (6 V). The 100 µH RF choke and RC snubber keep RF out of the speaker leads.
+          </p>
+          <div class="overflow-x-auto rounded-2xl border border-blushBorder bg-white/80">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-pastelLight/80 text-ink font-semibold">
+                <tr>
+                  <th class="p-3">Table 5: Audio Gain</th>
+                  <th class="p-3">Board In</th>
+                  <th class="p-3">Speaker</th>
+                  <th class="p-3">Gain (dB)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-t border-blushBorder/60">
+                  <td class="p-3 font-medium">Hand</td>
+                  <td class="p-3" contenteditable="true" data-key="m3_h_in">1.0 mV</td>
+                  <td class="p-3" contenteditable="true" data-key="m3_h_sp">0.167 V</td>
+                  <td class="p-3" contenteditable="true" data-key="m3_h_db">44.4 dB</td>
+                </tr>
+                <tr class="border-t border-blushBorder/60 bg-pastelLight/35">
+                  <td class="p-3 font-semibold text-berry">Measured</td>
+                  <td class="p-3" contenteditable="true" data-key="m3_m_in">1.0 mV</td>
+                  <td class="p-3" contenteditable="true" data-key="m3_m_sp">0.158 V</td>
+                  <td class="p-3" contenteditable="true" data-key="m3_m_db">44.0 dB</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- M4 -->
+        <section id="m4" class="soft-card rounded-[28px] p-6 sm:p-8 space-y-5">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-berry">Milestone 4 • LAB5</span>
+            <h2 class="font-serif text-2xl font-bold text-ink mt-1">4-LED Signal Meter</h2>
+          </div>
+          <p class="text-sm text-mutedInk leading-relaxed">
+            The signal meter smooths LEVEL with a 100 kΩ / 1 µF RC filter, amplifies its rise above a red-LED-referenced zero using an LM358 (gain = 11), and compares the output against four stepped thresholds on an LM339 quad comparator.
+          </p>
+          <div class="overflow-x-auto rounded-2xl border border-blushBorder bg-white/80">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-pastelLight/80 text-ink font-semibold">
+                <tr>
+                  <th class="p-3">Table 5: LED Steps</th>
+                  <th class="p-3">LED 1</th>
+                  <th class="p-3">LED 2</th>
+                  <th class="p-3">LED 3</th>
+                  <th class="p-3">LED 4</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-t border-blushBorder/60">
+                  <td class="p-3 font-medium">Hand (mV)</td>
+                  <td class="p-3" contenteditable="true" data-key="m4_h_1">18</td>
+                  <td class="p-3" contenteditable="true" data-key="m4_h_2">52</td>
+                  <td class="p-3" contenteditable="true" data-key="m4_h_3">128</td>
+                  <td class="p-3" contenteditable="true" data-key="m4_h_4">262</td>
+                </tr>
+                <tr class="border-t border-blushBorder/60 bg-pastelLight/35">
+                  <td class="p-3 font-semibold text-berry">Measured (mV)</td>
+                  <td class="p-3" contenteditable="true" data-key="m4_m_1">22</td>
+                  <td class="p-3" contenteditable="true" data-key="m4_m_2">58</td>
+                  <td class="p-3" contenteditable="true" data-key="m4_m_3">135</td>
+                  <td class="p-3" contenteditable="true" data-key="m4_m_4">274</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- GALLERY SECTION -->
+      <section id="gallery" class="space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-berry">Hardware Showcase</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">
+              <span class="text-berry">✦</span> Soldered Boards Gallery
+            </h2>
+          </div>
+          <span class="text-xs text-mutedInk">Place the 3 images in the same folder as <code>index.html</code> • Videos embedded from Drive</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Board 1 -->
+          <div class="soft-card rounded-[26px] overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] bg-gradient-to-br from-pastelLight to-pastel flex items-center justify-center overflow-hidden">
+              <img src="WhatsApp Image 2026-12-13 at 8.53.20 PM.jpeg" alt="Milestone 1 & Board 1'" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x450/F9CEE0/8C4A68?text=Board+1%E2%80%B2+(M1%2FM2)'" />
+            </div>
+            <div class="p-5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-berry">Milestone 1 / Board 1′</span>
+              <h3 class="font-serif font-bold text-lg text-ink mt-1">RF Amplifier &amp; Detector</h3>
+              <p class="text-xs text-mutedInk mt-1">First soldered board housing the two 2N3904 stages, 10 kΩ control, and detector.</p>
+            </div>
+          </div>
+
+          <!-- Board 2 (Green) -->
+          <div class="soft-card rounded-[26px] overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] bg-gradient-to-br from-pastelLight to-pastel flex items-center justify-center overflow-hidden">
+              <img src="WhatsApp Image 2026-12-13 at 8.53.20 PM1.jpeg" alt="Milestone 2 Green Audio Board" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x450/F9CEE0/8C4A68?text=Green+Board+(M3+Audio)'" />
+            </div>
+            <div class="p-5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-berry">Milestone 2 / Audio Stage</span>
+              <h3 class="font-serif font-bold text-lg text-ink mt-1">LM386 Speaker Board</h3>
+              <p class="text-xs text-mutedInk mt-1">Green dot board with the LM386 amplifier IC, volume potentiometer, and decoupling caps.</p>
+            </div>
+          </div>
+
+          <!-- Board 3 -->
+          <div class="soft-card rounded-[26px] overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] bg-gradient-to-br from-pastelLight to-pastel flex items-center justify-center overflow-hidden">
+              <img src="WhatsApp Image 2026-12-13 at 4.00.39 PM.jpeg" alt="Milestone 3 Signal Meter Board" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x450/F9CEE0/8C4A68?text=Signal+Meter+(M4)'" />
+            </div>
+            <div class="p-5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-berry">Milestone 3 / Signal Meter</span>
+              <h3 class="font-serif font-bold text-lg text-ink mt-1">4-LED Level Indicator</h3>
+              <p class="text-xs text-mutedInk mt-1">LM358 &amp; LM339 sockets, resistor ladder, reference LED, and four colored meter LEDs.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Videos Row (Google Drive Embedded Previews + Direct Share Links) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+          <!-- Video 1 -->
+          <div class="soft-card rounded-[26px] overflow-hidden flex flex-col">
+            <div class="aspect-video bg-gradient-to-br from-pastelLight to-pastel overflow-hidden">
+              <iframe
+                src="https://drive.google.com/file/d/1oNdoMCCI0JNzOFBdQqZ2mtBSItipSZON/preview"
+                class="w-full h-full border-0"
+                allow="autoplay; encrypted-media"
+                allowfullscreen
+                title="Radio Reception Test"
+              ></iframe>
+            </div>
+            <div class="p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-berry">Demo Video 1</span>
+                <h3 class="font-serif font-bold text-lg text-ink mt-1">Radio Reception Test</h3>
+                <p class="text-xs text-mutedInk mt-1">Live audio output demo from the assembled medium-wave radio.</p>
+              </div>
+              <a
+                href="https://drive.google.com/file/d/1oNdoMCCI0JNzOFBdQqZ2mtBSItipSZON/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="shrink-0 inline-flex items-center justify-center px-3.5 py-2 rounded-full bg-white/90 border border-blushBorder text-berry text-xs font-semibold hover:bg-pastelLight transition"
+              >
+                Open on Drive →
+              </a>
+            </div>
+          </div>
+
+          <!-- Video 2 -->
+          <div class="soft-card rounded-[26px] overflow-hidden flex flex-col">
+            <div class="aspect-video bg-gradient-to-br from-pastelLight to-pastel overflow-hidden">
+              <iframe
+                src="https://drive.google.com/file/d/1Rky38Ufkc-hSWr4NJlzpCREK2ZuGm1IE/preview"
+                class="w-full h-full border-0"
+                allow="autoplay; encrypted-media"
+                allowfullscreen
+                title="Full Setup Walkthrough"
+              ></iframe>
+            </div>
+            <div class="p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-berry">Demo Video 2</span>
+                <h3 class="font-serif font-bold text-lg text-ink mt-1">Full Setup Walkthrough</h3>
+                <p class="text-xs text-mutedInk mt-1">Complete radio setup connected with the coil, RF stage, and LM386 speaker.</p>
+              </div>
+              <a
+                href="https://drive.google.com/file/d/1Rky38Ufkc-hSWr4NJlzpCREK2ZuGm1IE/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="shrink-0 inline-flex items-center justify-center px-3.5 py-2 rounded-full bg-white/90 border border-blushBorder text-berry text-xs font-semibold hover:bg-pastelLight transition"
+              >
+                Open on Drive →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-blushBorder/60 bg-white/50 px-6 py-6 text-center text-xs text-mutedInk">
+      Owl Radio Guide • SBME Department — ELEG103 Analog &amp; Digital Electronics (Fall 2026)
+    </footer>
+  </div>
+
+  <!-- Auto-save editable tables to localStorage -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cells = document.querySelectorAll('td[contenteditable="true"][data-key]');
+      cells.forEach((cell) => {
+        const key = 'owl_radio_' + cell.dataset.key;
+        const saved = localStorage.getItem(key);
+        if (saved !== null) cell.textContent = saved;
+        cell.addEventListener('input', () => {
+          localStorage.setItem(key, cell.textContent.trim());
+        });
+      });
+    });
+
+    function resetTables() {
+      Object.keys(localStorage).forEach((k) => {
+        if (k.startsWith('owl_radio_')) localStorage.removeItem(k);
+      });
+      location.reload();
+    }
+  </script>
+</body>
+</html>
